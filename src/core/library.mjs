@@ -39,7 +39,7 @@ export class Library {
   /** Return data needed to draw the library and preferences. */
   state() {
     return {
-      tracks: this.database.tracks().map(summarize),
+      tracks: Array.from(this.database.catalogRows(), summarize),
       playlists: this.database.playlists(),
       folderCount: this.database.folders().length,
       preferences: this.database.preferences()
@@ -88,7 +88,7 @@ export class Library {
     const folders = this.database.folders().map(reference => resolveReference(this.paths.root, reference));
     const visited = new Set();
     const result = await this.import(folders, 'folder', visited);
-    for (const row of this.database.tracks()) {
+    for (const row of this.database.references()) {
       const filename = resolveReference(this.paths.root, row.reference);
       if (visited.has(filename)) continue;
       try {

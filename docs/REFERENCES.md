@@ -13,7 +13,7 @@ O código e os recursos visuais das referências não foram incorporados ao Melw
 | Recurso | Origem | Descrição | Complexidade | Prioridade | Dependências | Estado | Evolução |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Biblioteca | Mei, Lokal | Importar referências e organizar faixas | Média | Alta | SQLite, leitura de tags | Inicial | Observação de alterações e indexação incremental |
-| Reprodução | Mei, TTK | Controles persistentes e fila | Média | Alta | Áudio do Chromium | Inicial | Reprodução sem intervalo e decodificação alternativa |
+| Reprodução | Mei, TTK | Controles persistentes e fila | Média | Alta | Media Foundation e waveOut | Inicial | Reprodução sem intervalo e decodificação alternativa |
 | Favoritos e playlists | Mei, Lokal | Coleções editáveis e ordem estável | Média | Alta | SQLite | Inicial | M3U e regras de playlist inteligente |
 | Metadados | Lokal | Capa, letra, leitura técnica e edição | Alta | Alta | music-metadata | Ajustes locais | Escrita embutida com preservação |
 | Formatos adicionais | TTK | Decodificar formatos não cobertos pelo motor padrão | Alta | Média | FFmpeg ou backend equivalente | Planejado | Fallback local sem conversão prévia |

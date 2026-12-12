@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { parseFile, selectCover } from 'music-metadata';
+
 
 export const editableFields = Object.freeze([
   'title', 'artist', 'albumArtist', 'album', 'genre', 'date', 'track', 'disc',
@@ -46,6 +46,7 @@ function normalizeTags(common, native) {
 
 /** Save an accepted embedded picture under its SHA-256; return its cache filename. */
 async function cacheCover(common, directory) {
+  const { selectCover } = await import('music-metadata');
   const picture = selectCover(common.picture);
   const extension = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' }[picture?.format];
   if (!extension || !picture?.data?.length || picture.data.length > 8 * 1024 * 1024) return null;
@@ -60,6 +61,7 @@ async function cacheCover(common, directory) {
 
 /** Parse a supported local file into tags, technical values and optional cached cover. */
 export async function inspectAudio(filename, directory, log) {
+  const { parseFile } = await import('music-metadata');
   const { common, native, format } = await parseFile(filename, { duration: true });
   let artwork = null;
   try {

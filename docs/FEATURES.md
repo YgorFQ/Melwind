@@ -6,6 +6,10 @@
 - Busca sem distinção de acentos, ordenação, fila, seleção de posição, volume e opções de repetição e aleatoriedade.
 - Temas escuro e claro, backups e restauração do catálogo.
 
-## Limitações iniciais
+## Janela do Melwind
 
-A indexação da biblioteca exige importação ou reindexação pelo app. Os formatos que tocam dependem dos codecs do Electron. O editor salva ajustes no catálogo. Integrações externas e extensões ficam no roteiro.
+A navegação preserva a fila e a posição de áudio. Ctrl+K ativa a pesquisa e Espaço alterna reprodução e pausa fora de campos de texto. A lateral da fila pode ser recolhida. Em janelas menores, ela abre sobre o conteúdo. Nos detalhes, escolha entre adicionar uma faixa ao final ou tocá-la a seguir. Os treze campos editáveis incluem letra e anotações. Os valores originais podem ser consultados separadamente.
+
+## Limitações
+
+A indexação exige importação ou uma nova verificação manual. A disponibilidade de cada codec depende do Media Foundation do Windows. Um arquivo reconhecido pelo leitor de tags pode não ter decodificador disponível. Os ajustes ficam no catálogo. O [roteiro](ROADMAP.md) cobre formatos adicionais, extensões e escrita embutida.

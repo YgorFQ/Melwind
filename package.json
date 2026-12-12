@@ -1,17 +1,23 @@
 {
   "name": "melwind",
   "productName": "Melwind",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Reprodutor de música local e portátil",
-  "main": "src/desktop/main.cjs",
   "scripts": {
-    "start": "electron .",
-    "test": "node --test tests/core.test.mjs",
-    "test:desktop": "electron tests/desktop.cjs",
-    "package:windows": "node scripts/package-windows.mjs"
+    "skills": "node scripts/setup-skills.mjs",
+    "start": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1 start",
+    "test": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1 test",
+    "package:windows": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1 package",
+    "measure": "node scripts/measure-native.mjs"
   },
-  "engines": { "node": ">=24" },
-  "dependencies": { "music-metadata": "13.3.0" },
-  "devDependencies": { "electron": "45.7.0", "lucide-static": "1.90.0" }
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "music-metadata": "13.3.0"
+  },
+  "devDependencies": {
+    "lucide-static": "1.90.0"
+  }
 }

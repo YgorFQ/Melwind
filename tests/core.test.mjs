@@ -6,7 +6,6 @@ import { Database } from '../src/core/database.mjs';
 import { Library } from '../src/core/library.mjs';
 import { exportBackup, restoreBackup } from '../src/core/backup.mjs';
 import { makeReference, resolveReference } from '../src/core/reference.mjs';
-import { byteRange } from '../src/desktop/protocol.mjs';
 import { writeWav } from './fixtures.mjs';
 
 /** Create a distinct SQLite-backed test library inside the checkout. */
@@ -86,15 +85,10 @@ test('backup round trips catalog state and rolls back invalid references between
   assert.deepEqual(library.state().playlists[0].trackIds, [track.id]);
 });
 
-test('validates portable paths and HTTP byte ranges', () => {
+test('validates portable paths', () => {
   const root = path.resolve('work');
   const file = path.join(root, 'música.wav');
   assert.equal(makeReference(root, file), 'relative:música.wav');
   assert.equal(resolveReference(root, 'relative:música.wav'), file);
   assert.throws(() => resolveReference(root, 'relative:../música.wav'));
-  assert.deepEqual(byteRange('bytes=0-7', 30), { start: 0, end: 7 });
-  assert.deepEqual(byteRange('bytes=-6', 30), { start: 24, end: 29 });
-  assert.deepEqual(byteRange('bytes=10-', 30), { start: 10, end: 29 });
-  assert.equal(byteRange('bytes=30-', 30), null);
-  assert.equal(byteRange('bytes=5-2', 30), null);
 });
