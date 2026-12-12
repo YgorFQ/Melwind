@@ -1,0 +1,6 @@
+# Decisões técnicas
+
+- Electron permite uma janela instalada via distribuição portátil e playback local com Chromium. SQLite vem do Node integrado, sem extensões binárias de terceiros. JavaScript, HTML e CSS atendem ao tamanho da interface inicial. React, TypeScript e Rust podem ser reavaliados com crescimento comprovado da complexidade. Python fica disponível para utilitários futuros.
+- music-metadata reúne a leitura de ID3, Vorbis Comments, APEv2 e iTunes/MP4. A edição inicial usa ajustes no catálogo, mantendo íntegros o áudio e as tags originais. Escrita de tags embutidas pede testes de preservação por padrão e autorização explícita no aplicativo.
+- FFprobe é candidato para diagnóstico complementar e FFmpeg para decodificação e conversão de codecs fora do Chromium. Devem entrar como ferramentas opcionais e substituíveis, com binário definido pelo usuário ou que acompanhe a distribuição e arquivos temporários dentro de data/. Google APIs são candidatas a módulos opcionais, com consentimento e credenciais locais, depois da validação dos fluxos offline.
+- O projeto usa a documentação como base antes da implementação. A referência a SenkoLib é aplicada como separação por responsabilidades, sem assumir uma API específica.

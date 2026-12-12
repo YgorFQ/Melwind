@@ -1,0 +1,8 @@
+/Apps para se basear/
+/Apps para se basear (use git ignore para não jogar no github)/
+/node_modules/
+/data/
+/dist/
+/work/
+/.env
+/.env.*
